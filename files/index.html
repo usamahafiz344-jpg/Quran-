@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>النور قرآن اکیڈمی | Al-Noor Quran Academy</title>
+  <meta name="description" content="آنلائن قرآن تعلیم — ناظرہ، حفظ، تجوید، ترجمہ اور تفسیر کورسز"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;500;600;700&family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --emerald:    #0d3d2b;
+      --emerald-mid:#145c3f;
+      --emerald-lt: #1d7a53;
+      --gold:       #c9913a;
+      --gold-lt:    #e8b96a;
+      --gold-pale:  #f5e0b0;
+      --cream:      #fdf8ef;
+      --cream-dk:   #f2ead8;
+      --ink:        #1a1209;
+      --muted:      #5a4e38;
+      --white:      #ffffff;
+      --shadow:     0 8px 40px rgba(13,61,43,.18);
+      --r:          14px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Crimson Pro', serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── PATTERN OVERLAY ── */
+    body::before {
+      content:'';
+      position:fixed; inset:0; pointer-events:none; z-index:0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(201,145,58,.06) 0%, transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(13,61,43,.07) 0%, transparent 60%);
+    }
+
+    /* ─────────── NAV ─────────── */
+    nav {
+      position: sticky; top:0; z-index:999;
+      background: var(--emerald);
+      padding: 0 3rem;
+      display:flex; align-items:center; justify-content:space-between;
+      height: 72px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.25);
+    }
+    .nav-logo {
+      display:flex; align-items:center; gap:.75rem; cursor:pointer;
+    }
+    .nav-logo svg { width:42px; height:42px; }
+    .nav-logo-text { line-height:1.1; }
+    .nav-logo-text .ar { font-family:'Scheherazade New'; font-size:1.3rem; color:var(--gold-lt); }
+    .nav-logo-text .en { font-family:'Cinzel'; font-size:.65rem; letter-spacing:.12em; color:rgba(255,255,255,.6); }
+
+    .nav-links { display:flex; gap:.25rem; list-style:none; }
+    .nav-links li a {
+      font-family:'Crimson Pro'; font-size:1.05rem; color:rgba(255,255,255,.85);
+      padding:.5rem 1rem; border-radius:8px; cursor:pointer;
+      transition: background .2s, color .2s;
+      text-decoration:none;
+    }
+    .nav-links li a:hover, .nav-links li a.active {
+      background: rgba(201,145,58,.2); color:var(--gold-lt);
+    }
+
+    .nav-cta {
+      background: var(--gold); color:var(--ink);
+      font-family:'Cinzel'; font-size:.8rem; font-weight:700;
+      padding:.55rem 1.4rem; border-radius:50px; border:none; cursor:pointer;
+      letter-spacing:.05em;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background:var(--gold-lt); transform:scale(1.04); }
+
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:.5rem; }
+    .hamburger span { display:block; width:24px; height:2px; background:white; border-radius:2px; transition: .3s; }
+
+    /* ─────────── PAGES ─────────── */
+    .page { display:none; animation: fadeIn .4s ease; }
+    .page.active { display:block; }
+    @keyframes fadeIn { from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:translateY(0);} }
+
+    /* ─────────── HERO ─────────── */
+    .hero {
+      min-height: 92vh;
+      background: linear-gradient(160deg, var(--emerald) 0%, var(--emerald-mid) 55%, var(--emerald-lt) 100%);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:4rem 2rem;
+      position:relative; overflow:hidden;
+    }
+    .hero-geo {
+      position:absolute; inset:0; pointer-events:none; opacity:.07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z' fill='none' stroke='%23c9913a' stroke-width='1'/%3E%3Cpath d='M40 10L70 40L40 70L10 40Z' fill='none' stroke='%23c9913a' stroke-width='.5'/%3E%3Ccircle cx='40' cy='40' r='20' fill='none' stroke='%23c9913a' stroke-width='.5'/%3E%3C/svg%3E");
+      background-size: 80px 80px;
+    }
+    .hero-badge {
+      font-family:'Cinzel'; font-size:.75rem; letter-spacing:.2em;
+      background:rgba(201,145,58,.2); border:1px solid rgba(201,145,58,.4);
+      color:var(--gold-lt); padding:.4rem 1.4rem; border-radius:50px; margin-bottom:2rem;
+    }
+    .hero-ar {
+      font-family:'Scheherazade New'; font-size:clamp(3rem,8vw,6rem);
+      color:var(--white); line-height:1.2; margin-bottom:.5rem;
+      text-shadow: 0 4px 24px rgba(0,0,0,.3);
+    }
+    .hero-sub-ar {
+      font-family:'Amiri'; font-size:clamp(1.2rem,3vw,1.8rem);
+      color:var(--gold-pale); margin-bottom:2.5rem; font-style:italic;
+    }
+    .hero-desc {
+      font-size:clamp(1rem,2vw,1.2rem); color:rgba(255,255,255,.8);
+      max-width:640px; line-height:1.8; margin-bottom:3rem;
+    }
+    .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; }
+    .btn-primary {
+      background:var(--gold); color:var(--ink); font-family:'Cinzel';
+      font-weight:700; font-size:.9rem; padding:.85rem 2.2rem;
+      border-radius:50px; border:none; cursor:pointer; letter-spacing:.06em;
+      transition: .2s; box-shadow:0 4px 20px rgba(201,145,58,.4);
+    }
+    .btn-primary:hover { background:var(--gold-lt); transform:translateY(-2px); }
+    .btn-outline {
+      background:transparent; color:white; font-family:'Cinzel';
+      font-size:.9rem; padding:.85rem 2.2rem; border-radius:50px;
+      border:2px solid rgba(255,255,255,.4); cursor:pointer; letter-spacing:.06em;
+      transition:.2s;
+    }
+    .btn-outline:hover { background:rgba(255,255,255,.1); border-color:white; }
+
+    .hero-stats {
+      display:flex; gap:3rem; margin-top:4rem; flex-wrap:wrap; justify-content:center;
+    }
+    .hero-stat { text-align:center; }
+    .hero-stat .num { font-family:'Cinzel'; font-size:2.2rem; color:var(--gold-lt); font-weight:700; }
+    .hero-stat .lbl { font-size:.9rem; color:rgba(255,255,255,.65); margin-top:.2rem; }
+
+    /* ─────────── SECTION COMMONS ─────────── */
+    section { padding:5rem 2rem; position:relative; z-index:1; }
+    .container { max-width:1200px; margin:0 auto; }
+    .section-label {
+      font-family:'Cinzel'; font-size:.75rem; letter-spacing:.2em;
+      color:var(--gold); text-transform:uppercase; margin-bottom:.75rem; display:block;
+    }
+    .section-title {
+      font-family:'Scheherazade New'; font-size:clamp(2rem,5vw,3.2rem);
+      color:var(--emerald); line-height:1.2; margin-bottom:1rem;
+    }
+    .section-title.light { color:var(--white); }
+    .section-desc {
+      font-size:1.1rem; color:var(--muted); max-width:600px; line-height:1.8;
+    }
+    .section-head { margin-bottom:3.5rem; }
+    .divider {
+      width:60px; height:3px;
+      background:linear-gradient(90deg,var(--gold),var(--gold-lt));
+      border-radius:2px; margin:.75rem 0 1.5rem;
+    }
+
+    /* ─────────── FEATURES ─────────── */
+    .features-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem;
+    }
+    .feature-card {
+      background:white; border-radius:var(--r); padding:2rem;
+      border:1px solid rgba(201,145,58,.15);
+      box-shadow:0 4px 20px rgba(13,61,43,.06);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .feature-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+    .feature-icon {
+      width:56px; height:56px; border-radius:14px;
+      background:linear-gradient(135deg,var(--emerald),var(--emerald-lt));
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.6rem; margin-bottom:1.2rem;
+    }
+    .feature-card h3 {
+      font-family:'Scheherazade New'; font-size:1.4rem; color:var(--emerald);
+      margin-bottom:.5rem;
+    }
+    .feature-card p { font-size:.95rem; color:var(--muted); line-height:1.7; }
+
+    /* ─────────── COURSES GRID ─────────── */
+    .courses-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.75rem;
+    }
+    .course-card {
+      background:white; border-radius:var(--r); overflow:hidden;
+      box-shadow:0 4px 20px rgba(13,61,43,.08);
+      border:1px solid rgba(201,145,58,.12);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .course-card:hover { transform:translateY(-5px); box-shadow:var(--shadow); }
+    .course-banner {
+      height:140px; display:flex; align-items:center; justify-content:center;
+      font-family:'Scheherazade New'; font-size:3rem; color:white;
+      position:relative; overflow:hidden;
+    }
+    .course-body { padding:1.5rem; }
+    .course-level {
+      font-family:'Cinzel'; font-size:.65rem; letter-spacing:.15em;
+      background:var(--gold-pale); color:var(--gold); padding:.25rem .75rem;
+      border-radius:50px; display:inline-block; margin-bottom:.75rem;
+    }
+    .course-body h3 {
+      font-family:'Scheherazade New'; font-size:1.5rem; color:var(--emerald);
+      margin-bottom:.5rem;
+    }
+    .course-body p { font-size:.92rem; color:var(--muted); line-height:1.65; margin-bottom:1rem; }
+    .course-meta { display:flex; gap:1rem; font-size:.85rem; color:var(--muted); margin-bottom:1.2rem; }
+    .course-meta span { display:flex; align-items:center; gap:.3rem; }
+    .enroll-btn {
+      width:100%; background:var(--emerald); color:white;
+      font-family:'Cinzel'; font-size:.8rem; letter-spacing:.08em;
+      padding:.7rem; border-radius:8px; border:none; cursor:pointer;
+      transition: background .2s;
+    }
+    .enroll-btn:hover { background:var(--emerald-lt); }
+
+    /* ─────────── TEACHERS ─────────── */
+    .teachers-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem;
+    }
+    .teacher-card {
+      background:white; border-radius:var(--r); padding:2rem; text-align:center;
+      box-shadow:0 4px 20px rgba(13,61,43,.08);
+      border:1px solid rgba(201,145,58,.12);
+      transition: transform .2s;
+    }
+    .teacher-card:hover { transform:translateY(-4px); }
+    .teacher-avatar {
+      width:90px; height:90px; border-radius:50%; margin:0 auto 1.2rem;
+      display:flex; align-items:center; justify-content:center;
+      font-size:2.2rem;
+      border:3px solid var(--gold);
+    }
+    .teacher-card h3 {
+      font-family:'Scheherazade New'; font-size:1.4rem; color:var(--emerald);
+      margin-bottom:.3rem;
+    }
+    .teacher-role { font-size:.85rem; color:var(--gold); font-weight:600; margin-bottom:.6rem; }
+    .teacher-card p { font-size:.88rem; color:var(--muted); line-height:1.6; margin-bottom:1rem; }
+    .teacher-tags { display:flex; gap:.4rem; flex-wrap:wrap; justify-content:center; }
+    .tag {
+      background:var(--cream-dk); color:var(--muted);
+      font-size:.73rem; padding:.25rem .6rem; border-radius:50px;
+    }
+
+    /* ─────────── TESTIMONIALS ─────────── */
+    .testi-section {
+      background:linear-gradient(135deg,var(--emerald) 0%,var(--emerald-mid) 100%);
+    }
+    .testi-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem;
+    }
+    .testi-card {
+      background:rgba(255,255,255,.07); border:1px solid rgba(201,145,58,.25);
+      border-radius:var(--r); padding:2rem;
+    }
+    .testi-quote { font-family:'Amiri'; font-size:3rem; color:var(--gold); line-height:1; margin-bottom:.5rem; }
+    .testi-card p { font-size:1rem; color:rgba(255,255,255,.85); line-height:1.7; margin-bottom:1.2rem; }
+    .testi-author { display:flex; align-items:center; gap:.8rem; }
+    .testi-av {
+      width:42px; height:42px; border-radius:50%;
+      background:var(--gold); display:flex; align-items:center; justify-content:center;
+      font-size:1.2rem;
+    }
+    .testi-name { color:white; font-weight:600; font-size:.95rem; }
+    .testi-from { color:rgba(255,255,255,.5); font-size:.8rem; }
+
+    /* ─────────── STUDENTS PAGE ─────────── */
+    .dashboard-grid { display:grid; grid-template-columns:1fr 2fr; gap:2rem; align-items:start; }
+    .dash-sidebar {
+      background:white; border-radius:var(--r); padding:1.5rem;
+      box-shadow:0 4px 20px rgba(13,61,43,.08); border:1px solid rgba(201,145,58,.12);
+    }
+    .dash-menu { list-style:none; margin-top:1rem; }
+    .dash-menu li {
+      padding:.75rem 1rem; border-radius:8px; cursor:pointer; font-size:.95rem;
+      color:var(--muted); transition: .2s; margin-bottom:.25rem;
+    }
+    .dash-menu li:hover,.dash-menu li.active { background:var(--cream-dk); color:var(--emerald); font-weight:600; }
+    .dash-content { display:flex; flex-direction:column; gap:1.5rem; }
+    .dash-card {
+      background:white; border-radius:var(--r); padding:1.75rem;
+      box-shadow:0 4px 20px rgba(13,61,43,.08); border:1px solid rgba(201,145,58,.12);
+    }
+    .dash-card h3 { font-family:'Scheherazade New'; font-size:1.4rem; color:var(--emerald); margin-bottom:1rem; }
+    .progress-item { margin-bottom:1rem; }
+    .progress-item .pi-top { display:flex; justify-content:space-between; font-size:.9rem; color:var(--muted); margin-bottom:.4rem; }
+    .progress-bar { height:8px; background:var(--cream-dk); border-radius:4px; overflow:hidden; }
+    .progress-fill { height:100%; border-radius:4px; background:linear-gradient(90deg,var(--emerald),var(--emerald-lt)); }
+    .schedule-item {
+      display:flex; align-items:center; gap:1rem; padding:.75rem;
+      border-radius:8px; background:var(--cream); margin-bottom:.75rem;
+    }
+    .sch-time {
+      min-width:80px; font-family:'Cinzel'; font-size:.75rem;
+      color:var(--gold); font-weight:700;
+    }
+    .sch-info .sch-name { font-weight:600; color:var(--emerald); font-size:.95rem; }
+    .sch-info .sch-teacher { font-size:.8rem; color:var(--muted); }
+    .stat-row { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+    .stat-box {
+      background:var(--cream); border-radius:10px; padding:1.2rem; text-align:center;
+    }
+    .stat-box .sn { font-family:'Cinzel'; font-size:1.8rem; color:var(--emerald); font-weight:700; }
+    .stat-box .sl { font-size:.8rem; color:var(--muted); margin-top:.2rem; }
+
+    /* ─────────── REGISTRATION FORM ─────────── */
+    .form-section {
+      background:linear-gradient(160deg,var(--emerald) 0%,var(--emerald-mid) 100%);
+    }
+    .form-wrap {
+      display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start;
+    }
+    .form-info h2 { font-family:'Scheherazade New'; font-size:2.5rem; color:white; margin-bottom:1rem; }
+    .form-info p { color:rgba(255,255,255,.75); font-size:1.05rem; line-height:1.8; margin-bottom:2rem; }
+    .form-benefits { list-style:none; }
+    .form-benefits li {
+      display:flex; align-items:center; gap:.75rem;
+      color:rgba(255,255,255,.85); font-size:.95rem; margin-bottom:.75rem;
+    }
+    .check-icon {
+      width:22px; height:22px; background:var(--gold); border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:.7rem; color:var(--ink); flex-shrink:0;
+    }
+    .reg-form {
+      background:white; border-radius:var(--r); padding:2.5rem;
+      box-shadow:0 20px 60px rgba(0,0,0,.25);
+    }
+    .reg-form h3 {
+      font-family:'Scheherazade New'; font-size:1.8rem; color:var(--emerald);
+      margin-bottom:1.5rem; text-align:center;
+    }
+    .form-group { margin-bottom:1.2rem; }
+    .form-group label { display:block; font-size:.88rem; color:var(--muted); margin-bottom:.4rem; font-weight:600; }
+    .form-group input, .form-group select, .form-group textarea {
+      width:100%; padding:.75rem 1rem; border-radius:8px;
+      border:1.5px solid rgba(201,145,58,.25); font-family:'Crimson Pro';
+      font-size:1rem; background:var(--cream); color:var(--ink);
+      transition: border-color .2s;
+      direction: rtl;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline:none; border-color:var(--emerald-lt);
+    }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .submit-btn {
+      width:100%; background:var(--emerald); color:white;
+      font-family:'Cinzel'; font-size:.9rem; letter-spacing:.1em;
+      padding:.9rem; border-radius:8px; border:none; cursor:pointer;
+      transition: background .2s, transform .15s;
+      margin-top:.5rem;
+    }
+    .submit-btn:hover { background:var(--emerald-lt); transform:translateY(-1px); }
+
+    /* ─────────── ABOUT ─────────── */
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .about-img-block {
+      background:linear-gradient(135deg,var(--emerald),var(--emerald-lt));
+      border-radius:var(--r); padding:3rem; text-align:center;
+      position:relative; overflow:hidden;
+    }
+    .about-img-block .ar-text {
+      font-family:'Scheherazade New'; font-size:5rem; color:rgba(255,255,255,.15);
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      white-space:nowrap;
+    }
+    .about-img-block .main-verse {
+      font-family:'Scheherazade New'; font-size:2.2rem; color:white; line-height:1.6;
+      position:relative; z-index:1;
+    }
+    .about-img-block .verse-ref {
+      font-size:.85rem; color:var(--gold-lt); margin-top:1rem; display:block; position:relative; z-index:1;
+    }
+    .values-list { margin-top:2rem; }
+    .value-item { display:flex; gap:1rem; margin-bottom:1.5rem; }
+    .value-icon {
+      width:44px; height:44px; border-radius:10px;
+      background:var(--emerald); display:flex; align-items:center; justify-content:center;
+      font-size:1.2rem; flex-shrink:0;
+    }
+    .value-item h4 { font-family:'Scheherazade New'; font-size:1.2rem; color:var(--emerald); margin-bottom:.25rem; }
+    .value-item p { font-size:.88rem; color:var(--muted); line-height:1.6; }
+
+    /* ─────────── CONTACT ─────────── */
+    .contact-grid { display:grid; grid-template-columns:1fr 1.5fr; gap:3rem; }
+    .contact-info h3 { font-family:'Scheherazade New'; font-size:2rem; color:var(--emerald); margin-bottom:1rem; }
+    .contact-info p { color:var(--muted); line-height:1.7; margin-bottom:2rem; }
+    .contact-item { display:flex; gap:1rem; margin-bottom:1.5rem; align-items:flex-start; }
+    .ci-icon {
+      width:44px; height:44px; border-radius:10px;
+      background:linear-gradient(135deg,var(--emerald),var(--emerald-lt));
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.1rem; flex-shrink:0;
+    }
+    .ci-text .ci-label { font-size:.8rem; color:var(--gold); font-weight:700; letter-spacing:.05em; margin-bottom:.15rem; }
+    .ci-text .ci-val { font-size:.95rem; color:var(--ink); }
+    .contact-form-card {
+      background:white; border-radius:var(--r); padding:2.5rem;
+      box-shadow:0 4px 30px rgba(13,61,43,.1); border:1px solid rgba(201,145,58,.12);
+    }
+    .social-row { display:flex; gap:.75rem; margin-top:1.5rem; }
+    .social-btn {
+      width:40px; height:40px; border-radius:10px; display:flex;
+      align-items:center; justify-content:center; font-size:1.1rem;
+      background:var(--cream-dk); cursor:pointer; transition: .2s; text-decoration:none;
+    }
+    .social-btn:hover { background:var(--emerald); color:white; }
+
+    /* ─────────── FAQ ─────────── */
+    .faq-list { max-width:800px; margin:0 auto; }
+    .faq-item {
+      background:white; border-radius:10px; margin-bottom:.75rem;
+      border:1px solid rgba(201,145,58,.12);
+      box-shadow:0 2px 10px rgba(13,61,43,.04);
+    }
+    .faq-q {
+      width:100%; background:none; border:none; cursor:pointer;
+      padding:1.2rem 1.5rem; text-align:right;
+      display:flex; justify-content:space-between; align-items:center;
+      font-family:'Scheherazade New'; font-size:1.2rem; color:var(--emerald);
+    }
+    .faq-icon { transition: transform .3s; font-size:.9rem; color:var(--gold); }
+    .faq-item.open .faq-icon { transform:rotate(180deg); }
+    .faq-a {
+      max-height:0; overflow:hidden; transition: max-height .35s ease;
+      font-size:.95rem; color:var(--muted); line-height:1.7;
+      padding:0 1.5rem;
+    }
+    .faq-item.open .faq-a { max-height:200px; padding:0 1.5rem 1.2rem; }
+
+    /* ─────────── FOOTER ─────────── */
+    footer {
+      background:var(--ink); color:rgba(255,255,255,.7);
+      padding:4rem 2rem 2rem;
+    }
+    .footer-grid {
+      display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem;
+      max-width:1200px; margin:0 auto 3rem;
+    }
+    .footer-brand .fb-ar {
+      font-family:'Scheherazade New'; font-size:2rem; color:var(--gold-lt);
+      margin-bottom:.5rem;
+    }
+    .footer-brand p { font-size:.88rem; line-height:1.7; max-width:280px; }
+    .footer-col h4 {
+      font-family:'Cinzel'; font-size:.75rem; letter-spacing:.15em;
+      color:var(--gold-lt); margin-bottom:1.2rem;
+    }
+    .footer-col ul { list-style:none; }
+    .footer-col ul li {
+      font-size:.88rem; margin-bottom:.6rem; cursor:pointer;
+      transition: color .2s;
+    }
+    .footer-col ul li:hover { color:var(--gold-lt); }
+    .footer-bottom {
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:1.5rem; max-width:1200px; margin:0 auto;
+      display:flex; justify-content:space-between; align-items:center;
+      font-size:.82rem;
+    }
+    .footer-bottom .ar-copy { font-family:'Amiri'; color:var(--gold-pale); }
+
+    /* ─────────── MOBILE NAV MENU ─────────── */
+    .mobile-menu {
+      display:none; position:fixed; top:72px; inset-inline:0; z-index:998;
+      background:var(--emerald); padding:1rem; flex-direction:column; gap:.25rem;
+      box-shadow:0 8px 30px rgba(0,0,0,.3);
+    }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a {
+      color:rgba(255,255,255,.85); font-family:'Crimson Pro'; font-size:1.1rem;
+      padding:.75rem 1rem; border-radius:8px; cursor:pointer; text-decoration:none;
+    }
+    .mobile-menu a:hover, .mobile-menu a.active { background:rgba(201,145,58,.2); color:var(--gold-lt); }
+
+    /* ─────────── NOTIFICATION TOAST ─────────── */
+    .toast {
+      position:fixed; bottom:2rem; right:2rem; z-index:9999;
+      background:var(--emerald); color:white;
+      padding:1rem 1.5rem; border-radius:12px;
+      box-shadow:0 8px 30px rgba(0,0,0,.25);
+      font-family:'Scheherazade New'; font-size:1.1rem;
+      transform:translateY(100px); opacity:0; transition: .3s;
+      border-right:4px solid var(--gold);
+    }
+    .toast.show { transform:translateY(0); opacity:1; }
+
+    /* ─────────── RESPONSIVE ─────────── */
+    @media(max-width:900px){
+      nav { padding:0 1.25rem; }
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .dashboard-grid,.form-wrap,.about-grid,.contact-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+      .form-row { grid-template-columns:1fr; }
+      .stat-row { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:600px){
+      .footer-grid { grid-template-columns:1fr; }
+      .hero-stats { gap:1.5rem; }
+      .nav-cta { display:none; }
+      .stat-row { grid-template-columns:1fr; }
+    }
+
+    /* ─────────── STRIPE ─────────── */
+    .alt-bg { background: var(--cream-dk); }
+    .white-bg { background: white; }
+
+    /* ─────────── CERTIFICATE BANNER ─────────── */
+    .cert-banner {
+      background:linear-gradient(135deg,var(--gold) 0%,#a06a1e 100%);
+      border-radius:var(--r); padding:3rem; text-align:center;
+      margin-top:3rem; color:var(--ink);
+    }
+    .cert-banner h3 { font-family:'Scheherazade New'; font-size:2rem; margin-bottom:.5rem; }
+    .cert-banner p { font-size:1rem; margin-bottom:1.5rem; opacity:.8; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════ NAV ════════════ -->
+<nav>
+  <div class="nav-logo" onclick="goPage('home')">
+    <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="21" cy="21" r="20" stroke="#c9913a" stroke-width="1.5"/>
+      <path d="M21 3L39 21L21 39L3 21Z" stroke="#c9913a" stroke-width="1" fill="none"/>
+      <circle cx="21" cy="21" r="8" fill="#c9913a" opacity=".8"/>
+      <path d="M21 13L25 21L21 29L17 21Z" fill="#0d3d2b"/>
+    </svg>
+    <div class="nav-logo-text">
+      <div class="ar">النور قرآن اکیڈمی</div>
+      <div class="en">AL-NOOR QURAN ACADEMY</div>
+    </div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a onclick="goPage('home')" class="active" id="nav-home">ہوم</a></li>
+    <li><a onclick="goPage('about')" id="nav-about">ہمارے بارے میں</a></li>
+    <li><a onclick="goPage('courses')" id="nav-courses">کورسز</a></li>
+    <li><a onclick="goPage('teachers')" id="nav-teachers">اساتذہ</a></li>
+    <li><a onclick="goPage('students')" id="nav-students">طلباء</a></li>
+    <li><a onclick="goPage('contact')" id="nav-contact">رابطہ</a></li>
+  </ul>
+
+  <button class="nav-cta" onclick="goPage('register')">ابھی داخلہ لیں</button>
+  <button class="hamburger" onclick="toggleMobile()" id="ham">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="goPage('home');closeMobile()" id="mnav-home">🏠 ہوم</a>
+  <a onclick="goPage('about');closeMobile()" id="mnav-about">ℹ️ ہمارے بارے میں</a>
+  <a onclick="goPage('courses');closeMobile()" id="mnav-courses">📚 کورسز</a>
+  <a onclick="goPage('teachers');closeMobile()" id="mnav-teachers">👨‍🏫 اساتذہ</a>
+  <a onclick="goPage('students');closeMobile()" id="mnav-students">👩‍🎓 طلباء</a>
+  <a onclick="goPage('contact');closeMobile()" id="mnav-contact">📞 رابطہ</a>
+  <a onclick="goPage('register');closeMobile()" style="color:var(--gold-lt);font-weight:600;">✨ ابھی داخلہ لیں</a>
+</div>
+
+<!-- ════════════ PAGE: HOME ════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-geo"></div>
+    <div class="hero-badge">🌙 بِسْمِ اللّٰہِ الرَّحْمٰنِ الرَّحِيمِ</div>
+    <h1 class="hero-ar">النور قرآن اکیڈمی</h1>
+    <p class="hero-sub-ar">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ</p>
+    <p class="hero-desc">
+      آنلائن قرآن تعلیم کا بہترین ادارہ — جہاں ناظرہ سے حفظ تک، تجوید سے تفسیر تک، ہر سطح کے طلباء کے لیے ماہر اساتذہ کی نگرانی میں تعلیم فراہم کی جاتی ہے۔
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="goPage('register')">مفت داخلہ لیں</button>
+      <button class="btn-outline" onclick="goPage('courses')">کورسز دیکھیں</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">۵,۰۰۰+</div><div class="lbl">کامیاب طلباء</div></div>
+      <div class="hero-stat"><div class="num">۵۰+</div><div class="lbl">ماہر اساتذہ</div></div>
+      <div class="hero-stat"><div class="num">۱۵+</div><div class="lbl">کورسز</div></div>
+      <div class="hero-stat"><div class="num">۱۰</div><div class="lbl">سال تجربہ</div></div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="white-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">کیوں ہم؟</span>
+        <h2 class="section-title">ہماری خصوصیات</h2>
+        <div class="divider"></div>
+        <p class="section-desc">النور قرآن اکیڈمی میں ہم دنیا بھر کے مسلمانوں کو قرآن سیکھنے کا بہترین موقع فراہم کرتے ہیں۔</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎓</div>
+          <h3>ماہر اساتذہ</h3>
+          <p>ہمارے تمام اساتذہ حافظ قرآن ہیں اور انہوں نے اسلامی جامعات سے سند حاصل کی ہے۔ تجوید میں مکمل مہارت رکھتے ہیں۔</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💻</div>
+          <h3>آنلائن کلاسز</h3>
+          <p>گھر بیٹھے دنیا کے کسی بھی کونے سے کلاس لیں۔ ہماری کلاسز ۲۴/۷ دستیاب ہیں — آپ کی سہولت کے مطابق۔</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👶</div>
+          <h3>ہر عمر کے لیے</h3>
+          <p>بچوں سے بڑوں تک، مبتدی سے حافظ تک — ہمارے پاس ہر سطح اور ہر عمر کے لیے خصوصی کورسز موجود ہیں۔</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📜</div>
+          <h3>سند اور سرٹیفکیٹ</h3>
+          <p>کورس مکمل کرنے پر باقاعدہ سرٹیفکیٹ جاری کیا جاتا ہے جو عالمی سطح پر تسلیم شدہ ہے۔</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3>کثیراللسانی</h3>
+          <p>اردو، عربی، انگریزی — آپ کی پسند کی زبان میں تعلیم۔ دنیا کے ۳۰ سے زائد ممالک میں ہمارے طلباء موجود ہیں۔</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⏰</div>
+          <h3>لچکدار شیڈول</h3>
+          <p>اپنا وقت خود چنیں۔ صبح، دوپہر، شام یا رات — ہم آپ کے شیڈول کے مطابق کلاس ترتیب دیتے ہیں۔</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR COURSES PREVIEW -->
+  <section class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">مقبول کورسز</span>
+        <h2 class="section-title">ہمارے کورسز</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="courses-grid">
+        <div class="course-card">
+          <div class="course-banner" style="background:linear-gradient(135deg,#0d3d2b,#1d7a53)">📖</div>
+          <div class="course-body">
+            <span class="course-level">مبتدی</span>
+            <h3>ناظرہ قرآن</h3>
+            <p>قرآن مجید کو صحیح تلفظ کے ساتھ پڑھنا سیکھیں۔ حروف تہجی سے شروع کر کے مکمل قرآن تک۔</p>
+            <div class="course-meta"><span>⏱ ۶ ماہ</span><span>👤 یک نفری</span><span>🕐 ۵ دن/ہفتہ</span></div>
+            <button class="enroll-btn" onclick="goPage('register')">داخلہ لیں</button>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-banner" style="background:linear-gradient(135deg,#1a3a6b,#2d5fb5)">🕌</div>
+          <div class="course-body">
+            <span class="course-level">درمیانہ</span>
+            <h3>تجوید القرآن</h3>
+            <p>قرآن مجید کو قواعد تجوید کے مطابق خوبصورت انداز میں پڑھنے کا فن سیکھیں۔</p>
+            <div class="course-meta"><span>⏱ ۱ سال</span><span>👤 یک نفری</span><span>🕐 ۳ دن/ہفتہ</span></div>
+            <button class="enroll-btn" onclick="goPage('register')">داخلہ لیں</button>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-banner" style="background:linear-gradient(135deg,#6b1a1a,#b52d2d)">⭐</div>
+          <div class="course-body">
+            <span class="course-level">اعلیٰ</span>
+            <h3>حفظ القرآن</h3>
+            <p>مکمل قرآن حفظ کریں ماہر حفاظ کی نگرانی میں۔ خصوصی تکنیک اور روزانہ مشق کے ساتھ۔</p>
+            <div class="course-meta"><span>⏱ ۳ سال</span><span>👤 یک نفری</span><span>🕐 روزانہ</span></div>
+            <button class="enroll-btn" onclick="goPage('register')">داخلہ لیں</button>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;">
+        <button class="btn-primary" onclick="goPage('courses')">تمام کورسز دیکھیں ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label" style="color:var(--gold-lt)">طلباء کی رائے</span>
+        <h2 class="section-title light">ہمارے طلباء کیا کہتے ہیں؟</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <p>النور اکیڈمی نے میری زندگی بدل دی۔ میں نے ایک سال میں قرآن مجید ناظرہ مکمل کیا اور اب حفظ شروع کر دیا ہے۔ اساتذہ بہت محنتی اور شفیق ہیں۔</p>
+          <div class="testi-author">
+            <div class="testi-av">👨</div>
+            <div><div class="testi-name">احمد علی</div><div class="testi-from">لاہور، پاکستان</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <p>بچوں کے لیے بہترین پلیٹ فارم۔ میری ۸ سالہ بیٹی نے ۶ ماہ میں قاعدہ اور سورتیں یاد کر لیں۔ استاد جی بہت توجہ دیتے ہیں۔</p>
+          <div class="testi-author">
+            <div class="testi-av">👩</div>
+            <div><div class="testi-name">فاطمہ بی بی</div><div class="testi-from">کراچی، پاکستان</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <p>UK میں رہتے ہوئے قرآن سیکھنا مشکل تھا۔ النور اکیڈمی نے یہ خواب پورا کیا۔ تجوید کی کلاس بہت فائدہ مند رہی۔ جزاک اللہ خیر!</p>
+          <div class="testi-author">
+            <div class="testi-av">👨</div>
+            <div><div class="testi-name">محمد عمر</div><div class="testi-from">لندن، برطانیہ</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="white-bg">
+    <div class="container">
+      <div style="background:linear-gradient(135deg,var(--emerald),var(--emerald-lt));border-radius:var(--r);padding:4rem;text-align:center;">
+        <div style="font-family:'Scheherazade New';font-size:1.8rem;color:var(--gold-lt);margin-bottom:.5rem;">وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ</div>
+        <div style="color:rgba(255,255,255,.7);font-style:italic;margin-bottom:2rem;">"اور ہم نے قرآن کو یاد کرنے کے لیے آسان کر دیا" — القمر: ۱۷</div>
+        <h2 style="font-family:'Scheherazade New';font-size:2.2rem;color:white;margin-bottom:1rem;">آج ہی اپنا قرآن سیکھنے کا سفر شروع کریں</h2>
+        <p style="color:rgba(255,255,255,.75);margin-bottom:2rem;">پہلا ہفتہ بالکل مفت — کوئی کریڈٹ کارڈ نہیں چاہیے</p>
+        <button class="btn-primary" onclick="goPage('register')">مفت ٹرائل شروع کریں</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════ PAGE: ABOUT ════════════ -->
+<div class="page" id="page-about">
+  <section style="padding-top:5rem;">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">ہمارے بارے میں</span>
+        <h2 class="section-title">النور قرآن اکیڈمی کی کہانی</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p style="font-size:1.1rem;color:var(--muted);line-height:1.9;margin-bottom:1.5rem;">
+            النور قرآن اکیڈمی کی بنیاد ۲۰۱۴ء میں ڈاکٹر عبدالرحمان صاحب نے رکھی۔ ان کا خواب تھا کہ دنیا بھر کے مسلمان — چاہے وہ کسی بھی ملک میں ہوں — قرآن مجید کو صحیح طریقے سے سیکھ سکیں۔
+          </p>
+          <p style="font-size:1.1rem;color:var(--muted);line-height:1.9;margin-bottom:1.5rem;">
+            آج ہمارے ۵۰ سے زائد ماہر اساتذہ ۵۰ سے زائد ممالک کے ۵,۰۰۰ سے زیادہ طلباء کو روزانہ کی بنیاد پر آنلائن تعلیم دے رہے ہیں۔
+          </p>
+          <p style="font-size:1.1rem;color:var(--muted);line-height:1.9;">
+            ہمارا طریقہ تعلیم جدید ٹیکنالوجی اور روایتی اسلامی تدریس کا امتزاج ہے جو طلباء کو تیزی سے اور مؤثر طریقے سے سیکھنے میں مدد دیتا ہے۔
+          </p>
+          <div class="values-list">
+            <div class="value-item">
+              <div class="value-icon">📚</div>
+              <div>
+                <h4>ہمارا مشن</h4>
+                <p>قرآن مجید کی تعلیم کو ہر مسلمان کے لیے آسان، قابل رسائی اور مؤثر بنانا۔</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">🌟</div>
+              <div>
+                <h4>ہمارا وژن</h4>
+                <p>ایک ایسی دنیا جہاں ہر مسلمان قرآن کو صحیح تلفظ اور تجوید کے ساتھ پڑھ سکے۔</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">💎</div>
+              <div>
+                <h4>ہماری اقدار</h4>
+                <p>تقویٰ، علم، اخلاص، محنت اور طلباء کی فلاح — یہ ہمارے بنیادی اصول ہیں۔</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="about-img-block">
+            <div class="ar-text">قرآن</div>
+            <div class="main-verse">
+              اقْرَأْ بِاسْمِ رَبِّكَ<br/>الَّذِي خَلَقَ
+            </div>
+            <span class="verse-ref">— سورۃ العلق: ۱</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;">
+            <div style="background:var(--emerald);border-radius:12px;padding:1.5rem;text-align:center;">
+              <div style="font-family:'Cinzel';font-size:2rem;color:var(--gold-lt);font-weight:700;">۲۰۱۴</div>
+              <div style="color:rgba(255,255,255,.7);font-size:.85rem;">سال تاسیس</div>
+            </div>
+            <div style="background:var(--gold);border-radius:12px;padding:1.5rem;text-align:center;">
+              <div style="font-family:'Cinzel';font-size:2rem;color:var(--ink);font-weight:700;">۳۰+</div>
+              <div style="color:rgba(26,18,9,.7);font-size:.85rem;">ممالک میں طلباء</div>
+            </div>
+            <div style="background:var(--cream-dk);border-radius:12px;padding:1.5rem;text-align:center;">
+              <div style="font-family:'Cinzel';font-size:2rem;color:var(--emerald);font-weight:700;">۹۸٪</div>
+              <div style="color:var(--muted);font-size:.85rem;">طلباء کی اطمینان</div>
+            </div>
+            <div style="background:var(--cream-dk);border-radius:12px;padding:1.5rem;text-align:center;">
+              <div style="font-family:'Cinzel';font-size:2rem;color:var(--emerald);font-weight:700;">۵۰۰+</div>
+              <div style="color:var(--muted);font-size:.85rem;">حفاظ تیار کیے</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="alt-bg">
+    <div class="container">
+      <div class="section-head" style="text-align:center;">
+        <span class="section-label">سوال و جواب</span>
+        <h2 class="section-title">عام سوالات</h2>
+        <div class="divider" style="margin:auto;"></div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>کیا میں کسی بھی ملک سے کلاس لے سکتا/سکتی ہوں؟</span>
+            <span class="faq-icon">▼</span>
+          </button>
+          <div class="faq-a">جی ہاں! ہماری کلاسز مکمل طور پر آنلائن ہیں۔ آپ دنیا کے کسی بھی کونے سے انٹرنیٹ کنکشن کے ساتھ کلاس لے سکتے ہیں۔ ہمارے طلباء امریکہ، برطانیہ، کینیڈا، آسٹریلیا، خلیجی ممالک سمیت ۳۰ سے زائد ممالک میں ہیں۔</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>کلاس کتنے وقت کی ہوتی ہے؟</span>
+            <span class="faq-icon">▼</span>
+          </button>
+          <div class="faq-a">عام طور پر ایک کلاس ۳۰ منٹ سے ۱ گھنٹے کی ہوتی ہے۔ بچوں کے لیے ۳۰ منٹ کی کلاس بہترین رہتی ہے جبکہ بڑوں کے لیے ۴۵ یا ۶۰ منٹ کی کلاس ہوتی ہے۔</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>کیا ٹرائل کلاس مفت ہے؟</span>
+            <span class="faq-icon">▼</span>
+          </button>
+          <div class="faq-a">بالکل! پہلی ۳ کلاسیں مکمل مفت ہیں۔ آپ استاد کو دیکھ کر پھر فیصلہ کر سکتے ہیں کہ داخلہ لینا ہے یا نہیں۔</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>فیس کتنی ہے؟</span>
+            <span class="faq-icon">▼</span>
+          </button>
+          <div class="faq-a">فیس کورس اور شیڈول پر منحصر ہے۔ ناظرہ کے لیے ماہانہ ۲,۵۰۰ روپے سے شروع ہوتی ہے۔ تفصیل کے لیے ہم سے رابطہ کریں۔ غریب طلباء کے لیے وظائف بھی دستیاب ہیں۔</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>کیا خواتین کے لیے خاتون استاد ملتی ہیں؟</span>
+            <span class="faq-icon">▼</span>
+          </button>
+          <div class="faq-a">جی بالکل! ہمارے پاس تجربہ کار خاتون حافظات اور قاریات موجود ہیں جو خواتین اور بچیوں کو تعلیم دیتی ہیں۔</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════ PAGE: COURSES ════════════ -->
+<div class="page" id="page-courses">
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">ہمارے کورسز</span>
+        <h2 class="section-title">تمام کورسز</h2>
+        <div class="divider"></div>
+        <p class="section-desc">مبتدی سے لے کر اعلیٰ سطح تک — ہر طالب علم کے لیے موزوں کورس۔</p>
+      </div>
+      <div class="courses-grid">
+        <!-- Course 1 -->
+        <div class="course-card">
+          <div class="course-banner" style="background:linear-gradient(135deg,#0d3d2b,#1d7a53)">📖</div>
+          <div class="course-body">
+            <span class="course-level">مبتدی</span>
+            <h3>ناظرہ قرآن</h3>
+            <p>قاعدہ بغدادی سے شروع کر کے مکمل قرآن ناظرہ تک۔ حروف، حرکات، مدود اور وقف کی مکمل تعلیم۔</p>
+            <div class="course-meta"><span>⏱ ۶ ماہ</span><span>👤 ون-آن-ون</span><span>🕐 ۵ دن</span></div>
+            <button class="enroll-btn" onclick="goPage('register')">داخلہ لیں</button>
+          </div>
+        </div>
+        <!-- Course 2 -->
+        <div class="course-card">
+          <div class="course-banner" style="background:linear-gradient(135deg,#1a3a6b,#2d5fb5)">🎙️</div>
+          <div class="course-body">
+            <span class="course-level">درمیانہ</span>
+            <h3>تجوید القرآن</h3>
+            <p>مخارج الحروف، صفات الحروف، مدود، غنہ، اور تمام قواعد تجوید مکمل عملی مشق کے ساتھ۔</p>
+            <div class="course-meta"><span>⏱ ۱ سال</span><span>👤 ون-آن-ون</span><span>🕐 ۳ دن</span></div>
+            <button class="enroll-btn" onclick="goPage('register')">داخلہ لیں</button>
+          </div>
+        </div>
+        <!-- Course 3 -->
+        <div class="course-card">
+          <div class="course-banner" style="background:linear-gradient(135deg,#6b1a1a,#b52d2d)">⭐</div>
+          <div class="course-body">
+            <span class="course-level">اعلیٰ</span>
+            <h3>حفظ القرآن</h3>
+            <p>مکمل قرآن مجید حفظ کرنے کا باقاعدہ پروگرام۔ روزانہ سبق، سبقی اور منزل کا نظام۔</p>
+            <div class="course-meta"><span>⏱ ۲-۳ سال</span><span>👤 ون-آن-ون</span><span>🕐 روزانہ</span></div>
+            <button class="enroll-btn" onclick="goPage('register')">داخلہ لیں</button>
+          </div>
+        </div>
+        <!-- Course 4 -->
+        <div class="course-card">
+          <div class="course-banner" style="background:linear-gradient(135deg,#3d2a0d,#7a5a1d)">📝</div>
+          <div class="course-body">
+            <span class="course-level">درمیانہ</span>
+            <h3>ترجمہ قرآن</h3>
+            <p>قرآن مجید کا اردو اور انگریزی ترجمہ آیت بہ آیت سیکھیں۔ لفظی اور بامحاورہ ترجمے کی مشق۔</p>
+            <div class="course-meta"><span>⏱ ۱ سال</span><span>👤 گروپ</span><span>🕐 ۳ دن</span></div>
+            <button class="enroll-btn" onclick="goPage('register')">داخلہ لیں</button>
+          </div>
+        </div>
+        <!-- Course 5 -->
+        <div class="course-card">
+          <div class="course-banner" style="background:linear-gradient(135deg,#2a0d3d,#5a1d7a)">🌙</div>
+          <div class="course-body">
+            <span class="course-level">اعلیٰ</span>
+            <h3>تفسیر قرآن</h3>
+            <p>قرآن مجید کی مشہور تفاسیر کا مطالعہ، شان نزول، علوم القرآن اور عصری تفسیر۔</p>
+            <div class="course-meta"><span>⏱ ۲ سال</span><span>👤 گروپ</span><span>🕐 ۲ دن</span></div>
+            <button class="enroll-btn" onclick="goPage('register')">داخلہ لیں</button>
+          </div>
+        </div>
+        <!-- Course 6 -->
+        <div class="course-card">
+          <div class="course-banner" style="background:linear-gradient(135deg,#0d3a3d,#1d7a78)">🧒</div>
+          <div class="course-body">
+            <span class="course-level">بچوں کا خصوصی</span>
+            <h3>قاعدہ بچوں کے لیے</h3>
+            <p>۵ سے ۱۲ سال کے بچوں کے لیے خصوصی انداز میں قاعدہ بغدادی، نورانی قاعدہ اور سورتیں۔</p>
+            <div class="course-meta"><span>⏱ ۳ ماہ</span><span>👤 ون-آن-ون</span><span>🕐 ۵ دن</span></div>
+            <button class="enroll-btn" onclick="goPage('register')">داخلہ لیں</button>
+          </div>
+        </div>
+        <!-- Course 7 -->
+        <div class="course-card">
+          <div class="course-banner" style="background:linear-gradient(135deg,#3d0d1a,#7a1d2a)">🤲</div>
+          <div class="course-body">
+            <span class="course-level">مبتدی</span>
+            <h3>یاسین و تبارک</h3>
+            <p>سورہ یاسین، سورہ ملک، سورہ رحمن اور دیگر اہم سورتوں کا حفظ و ترجمہ۔</p>
+            <div class="course-meta"><span>⏱ ۲ ماہ</span><span>👤 ون-آن-ون</span><span>🕐 ۳ دن</span></div>
+            <button class="enroll-btn" onclick="goPage('register')">داخلہ لیں</button>
+          </div>
+        </div>
+        <!-- Course 8 -->
+        <div class="course-card">
+          <div class="course-banner" style="background:linear-gradient(135deg,#1a3d0d,#3a7a1d)">🎵</div>
+          <div class="course-body">
+            <span class="course-level">اعلیٰ</span>
+            <h3>فن القراءات</h3>
+            <p>قراءت حفص، قالون، ورش اور دیگر متواتر قراءات کی تعلیم ماہر قراء سے۔</p>
+            <div class="course-meta"><span>⏱ ۲ سال</span><span>👤 ون-آن-ون</span><span>🕐 ۳ دن</span></div>
+            <button class="enroll-btn" onclick="goPage('register')">داخلہ لیں</button>
+          </div>
+        </div>
+      </div>
+      <div class="cert-banner">
+        <h3>🏅 سرٹیفکیٹ پروگرام</h3>
+        <p>تمام کورسز مکمل کرنے پر عالمی سطح پر تسلیم شدہ سرٹیفکیٹ حاصل کریں</p>
+        <button class="btn-primary" onclick="goPage('register')">آج ہی داخلہ لیں</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════ PAGE: TEACHERS ════════════ -->
+<div class="page" id="page-teachers">
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">ہمارے اساتذہ</span>
+        <h2 class="section-title">ماہر اساتذہ کرام</h2>
+        <div class="divider"></div>
+        <p class="section-desc">ہمارے تمام اساتذہ حافظ قرآن، مستند قاری اور تجربہ کار معلم ہیں۔</p>
+      </div>
+      <div class="teachers-grid">
+        <div class="teacher-card">
+          <div class="teacher-avatar" style="background:#e8f5ee;">🧔</div>
+          <h3>حافظ عبدالرحمان</h3>
+          <div class="teacher-role">سربراہ و بانی</div>
+          <p>الأزہر یونیورسٹی مصر سے فارغ التحصیل۔ ۲۰ سال تجربہ۔ ۳ قراءات میں سند یافتہ۔</p>
+          <div class="teacher-tags">
+            <span class="tag">تجوید</span><span class="tag">قراءات</span><span class="tag">تفسیر</span>
+          </div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-avatar" style="background:#f5e8ee;">👩‍🦱</div>
+          <h3>حافظہ مریم صدیقی</h3>
+          <div class="teacher-role">سینئر استاد (خواتین)</div>
+          <p>جامعہ دارالعلوم سے سند۔ ۱۵ سال کا تجربہ۔ ۳۰۰ سے زیادہ خواتین کو قرآن سکھایا۔</p>
+          <div class="teacher-tags">
+            <span class="tag">ناظرہ</span><span class="tag">حفظ</span><span class="tag">بچیاں</span>
+          </div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-avatar" style="background:#e8eef5;">🧔‍♂️</div>
+          <h3>قاری محمد یوسف</h3>
+          <div class="teacher-role">تجوید و قراءات</div>
+          <p>مدینہ منورہ سے تعلیم حاصل کی۔ حفص و قالون روایت میں سند۔ ۱۲ سال تجربہ۔</p>
+          <div class="teacher-tags">
+            <span class="tag">تجوید</span><span class="tag">مقامات</span><span class="tag">قراءات</span>
+          </div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-avatar" style="background:#f5f0e8;">👩</div>
+          <h3>استاد زینب خان</h3>
+          <div class="teacher-role">بچوں کی ماہر استاد</div>
+          <p>B.Ed اسلامیات۔ ۱۰ سال بچوں کو پڑھانے کا تجربہ۔ اسلامی تعلیم میں ایم اے۔</p>
+          <div class="teacher-tags">
+            <span class="tag">بچے</span><span class="tag">قاعدہ</span><span class="tag">سورتیں</span>
+          </div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-avatar" style="background:#eef5e8;">👨‍🦳</div>
+          <h3>مولانا اسحاق بھٹی</h3>
+          <div class="teacher-role">ترجمہ و تفسیر</div>
+          <p>جامعہ پنجاب سے عربی ادب میں MA۔ ۱۸ سال درس تفسیر کا تجربہ۔ ۵ کتابوں کے مصنف۔</p>
+          <div class="teacher-tags">
+            <span class="tag">ترجمہ</span><span class="tag">تفسیر</span><span class="tag">عربی</span>
+          </div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-avatar" style="background:#f5e8f5;">👩‍🦳</div>
+          <h3>حافظہ عائشہ علی</h3>
+          <div class="teacher-role">حفظ خواتین</div>
+          <p>جامعہ ام القریٰ سے سند۔ خود ۱۶ سال کی عمر میں حافظہ بنیں۔ ۱۵۰ حافظات تیار کی ہیں۔</p>
+          <div class="teacher-tags">
+            <span class="tag">حفظ</span><span class="tag">مراجعہ</span><span class="tag">خواتین</span>
+          </div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-avatar" style="background:#e8f5f5;">🧑</div>
+          <h3>حافظ بلال احمد</h3>
+          <div class="teacher-role">حفظ — نوجوان</div>
+          <p>کم عمر ترین ماہر استاد۔ ۱۴ سال کی عمر میں حافظ۔ نوجوانوں کو پڑھانے میں خاص مہارت۔</p>
+          <div class="teacher-tags">
+            <span class="tag">حفظ</span><span class="tag">نوجوان</span><span class="tag">تجوید</span>
+          </div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-avatar" style="background:#f5ece8;">👩‍🦱</div>
+          <h3>استاد رابعہ نور</h3>
+          <div class="teacher-role">انگلش میڈیم</div>
+          <p>انگریزی زبان میں قرآن تعلیم کی ماہر۔ یوکے اور امریکہ کے طلباء کے لیے خصوصی۔ ۸ سال تجربہ۔</p>
+          <div class="teacher-tags">
+            <span class="tag">انگریزی</span><span class="tag">ناظرہ</span><span class="tag">بیرون ملک</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--cream-dk);border-radius:var(--r);padding:3rem;text-align:center;margin-top:3rem;">
+        <h3 style="font-family:'Scheherazade New';font-size:1.8rem;color:var(--emerald);margin-bottom:.75rem;">استاد بننا چاہتے ہیں؟</h3>
+        <p style="color:var(--muted);margin-bottom:1.5rem;">اگر آپ حافظ قرآن یا مستند قاری ہیں تو ہم سے جڑیں۔</p>
+        <button class="btn-primary" onclick="goPage('contact')">ہم سے رابطہ کریں</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════ PAGE: STUDENTS ════════════ -->
+<div class="page" id="page-students">
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">طلباء پورٹل</span>
+        <h2 class="section-title">طلباء ڈیش بورڈ</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="dash-sidebar">
+          <div style="text-align:center;margin-bottom:1rem;">
+            <div style="width:70px;height:70px;background:var(--emerald);border-radius:50%;margin:0 auto .75rem;display:flex;align-items:center;justify-content:center;font-size:2rem;">👨‍🎓</div>
+            <div style="font-family:'Scheherazade New';font-size:1.2rem;color:var(--emerald);">احمد علی</div>
+            <div style="font-size:.8rem;color:var(--gold);">طالب علم #۱۲۳۴</div>
+          </div>
+          <ul class="dash-menu">
+            <li class="active">📊 میرا ڈیش بورڈ</li>
+            <li>📚 میرے کورسز</li>
+            <li>📅 شیڈول</li>
+            <li>📝 امتحانات</li>
+            <li>🏅 سرٹیفکیٹس</li>
+            <li>💳 فیس</li>
+            <li>📞 استاد سے رابطہ</li>
+            <li>⚙️ اکاؤنٹ</li>
+          </ul>
+        </div>
+        <div class="dash-content">
+          <!-- Stats -->
+          <div class="dash-card">
+            <h3>📊 میری پیشرفت</h3>
+            <div class="stat-row">
+              <div class="stat-box"><div class="sn">۴۵</div><div class="sl">کل کلاسز</div></div>
+              <div class="stat-box"><div class="sn">۴۲</div><div class="sl">حاضریاں</div></div>
+              <div class="stat-box"><div class="sn">۹۳٪</div><div class="sl">حاضری %</div></div>
+            </div>
+          </div>
+          <!-- Progress -->
+          <div class="dash-card">
+            <h3>📈 کورس پیشرفت</h3>
+            <div class="progress-item">
+              <div class="pi-top"><span>ناظرہ قرآن</span><span>۷۵٪</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="pi-top"><span>تجوید بنیادی</span><span>۴۵٪</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="pi-top"><span>سورۃ البقرہ حفظ</span><span>۳۰٪</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+            </div>
+          </div>
+          <!-- Schedule -->
+          <div class="dash-card">
+            <h3>📅 آج کا شیڈول</h3>
+            <div class="schedule-item">
+              <div class="sch-time">صبح ۸:۰۰</div>
+              <div class="sch-info">
+                <div class="sch-name">ناظرہ قرآن — سورۃ آل عمران</div>
+                <div class="sch-teacher">استاد: حافظ عبدالرحمان</div>
+              </div>
+              <span style="margin-right:auto;background:#e8f5ee;color:#1d7a53;font-size:.75rem;padding:.2rem .6rem;border-radius:50px;">لائیو</span>
+            </div>
+            <div class="schedule-item">
+              <div class="sch-time">دوپہر ۲:۰۰</div>
+              <div class="sch-info">
+                <div class="sch-name">تجوید — مدود</div>
+                <div class="sch-teacher">استاد: قاری محمد یوسف</div>
+              </div>
+              <span style="margin-right:auto;background:var(--cream-dk);color:var(--muted);font-size:.75rem;padding:.2rem .6rem;border-radius:50px;">آنے والی</span>
+            </div>
+            <div class="schedule-item">
+              <div class="sch-time">شام ۵:۳۰</div>
+              <div class="sch-info">
+                <div class="sch-name">حفظ مراجعہ</div>
+                <div class="sch-teacher">استاد: حافظ بلال احمد</div>
+              </div>
+              <span style="margin-right:auto;background:var(--cream-dk);color:var(--muted);font-size:.75rem;padding:.2rem .6rem;border-radius:50px;">آنے والی</span>
+            </div>
+          </div>
+          <!-- Announcements -->
+          <div class="dash-card">
+            <h3>📢 اعلانات</h3>
+            <div style="border-right:3px solid var(--gold);padding-right:1rem;margin-bottom:1rem;">
+              <div style="font-weight:600;color:var(--emerald);margin-bottom:.25rem;">ماہانہ امتحان — ۲۰ مئی</div>
+              <div style="font-size:.88rem;color:var(--muted);">تمام طلباء کا ماہانہ امتحان ۲۰ مئی کو صبح ۱۰ بجے ہوگا۔</div>
+            </div>
+            <div style="border-right:3px solid var(--emerald-lt);padding-right:1rem;">
+              <div style="font-weight:600;color:var(--emerald);margin-bottom:.25rem;">خصوصی تلاوت مقابلہ</div>
+              <div style="font-size:.88rem;color:var(--muted);">اگلے ماہ تلاوت مقابلہ ہوگا۔ رجسٹریشن کھلی ہے۔</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- New student info -->
+      <div style="background:linear-gradient(135deg,var(--emerald),var(--emerald-lt));border-radius:var(--r);padding:3rem;margin-top:3rem;text-align:center;">
+        <h3 style="font-family:'Scheherazade New';font-size:2rem;color:white;margin-bottom:.75rem;">نئے طالب علم ہیں؟</h3>
+        <p style="color:rgba(255,255,255,.8);margin-bottom:1.5rem;">ابھی رجسٹریشن کریں اور ۳ مفت ٹرائل کلاسز حاصل کریں</p>
+        <button class="btn-primary" onclick="goPage('register')">رجسٹریشن کریں</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════ PAGE: REGISTER ════════════ -->
+<div class="page" id="page-register">
+  <section class="form-section">
+    <div class="container">
+      <div class="form-wrap">
+        <div class="form-info">
+          <span class="section-label" style="color:var(--gold-lt)">داخلہ فارم</span>
+          <h2>آج ہی سفر شروع کریں</h2>
+          <p>قرآن مجید کا علم حاصل کرنا ہر مسلمان کی ذمہ داری ہے۔ ہم اسے آسان بناتے ہیں۔</p>
+          <ul class="form-benefits">
+            <li><div class="check-icon">✓</div>پہلی ۳ کلاسیں مکمل مفت</li>
+            <li><div class="check-icon">✓</div>اپنی پسند کا استاد منتخب کریں</li>
+            <li><div class="check-icon">✓</div>اپنا وقت خود چنیں</li>
+            <li><div class="check-icon">✓</div>کوئی بھی وقت چھوڑ سکتے ہیں</li>
+            <li><div class="check-icon">✓</div>مکمل سرٹیفکیٹ ملے گا</li>
+            <li><div class="check-icon">✓</div>والدین کو پیشرفت رپورٹ</li>
+          </ul>
+        </div>
+        <div>
+          <div class="reg-form">
+            <h3>📝 رجسٹریشن فارم</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>پہلا نام *</label>
+                <input type="text" placeholder="احمد"/>
+              </div>
+              <div class="form-group">
+                <label>آخری نام *</label>
+                <input type="text" placeholder="علی"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>ای میل *</label>
+              <input type="email" placeholder="email@example.com" dir="ltr"/>
+            </div>
+            <div class="form-group">
+              <label>واٹس ایپ نمبر *</label>
+              <input type="tel" placeholder="+92 300 0000000" dir="ltr"/>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>عمر *</label>
+                <select>
+                  <option>۵-۸ سال</option>
+                  <option>۹-۱۲ سال</option>
+                  <option>۱۳-۱۷ سال</option>
+                  <option>۱۸-۳۰ سال</option>
+                  <option>۳۰+ سال</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>جنس *</label>
+                <select>
+                  <option>مرد / لڑکا</option>
+                  <option>خاتون / لڑکی</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>مطلوبہ کورس *</label>
+              <select>
+                <option>ناظرہ قرآن</option>
+                <option>تجوید القرآن</option>
+                <option>حفظ القرآن</option>
+                <option>ترجمہ قرآن</option>
+                <option>تفسیر قرآن</option>
+                <option>قاعدہ بچوں کے لیے</option>
+                <option>فن القراءات</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>پسندیدہ وقت *</label>
+              <select>
+                <option>صبح ۷-۹ بجے</option>
+                <option>صبح ۹-۱۱ بجے</option>
+                <option>دوپہر ۱-۳ بجے</option>
+                <option>شام ۵-۷ بجے</option>
+                <option>رات ۸-۱۰ بجے</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>موجودہ قرآن سطح</label>
+              <select>
+                <option>بالکل ابتدائی</option>
+                <option>قاعدہ مکمل</option>
+                <option>ناظرہ جاری</option>
+                <option>ناظرہ مکمل</option>
+                <option>حفظ جاری</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>پیغام (اختیاری)</label>
+              <textarea rows="3" placeholder="کوئی خاص ضرورت یا سوال..."></textarea>
+            </div>
+            <button class="submit-btn" onclick="showToast('جزاک اللہ خیر! آپ کی رجسٹریشن موصول ہو گئی۔ ۲۴ گھنٹوں میں رابطہ ہوگا۔')">رجسٹریشن مکمل کریں ←</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════ PAGE: CONTACT ════════════ -->
+<div class="page" id="page-contact">
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">رابطہ</span>
+        <h2 class="section-title">ہم سے رابطہ کریں</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>ہم حاضر ہیں!</h3>
+          <p>کسی بھی سوال، مشورے یا تجویز کے لیے ہم سے رابطہ کریں۔ ہم ۲۴ گھنٹوں کے اندر جواب دیتے ہیں۔</p>
+
+          <div class="contact-item">
+            <div class="ci-icon">📧</div>
+            <div class="ci-text">
+              <div class="ci-label">ای میل</div>
+              <div class="ci-val">info@alnoorquran.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">📱</div>
+            <div class="ci-text">
+              <div class="ci-label">واٹس ایپ</div>
+              <div class="ci-val">+92 300 1234567</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">📞</div>
+            <div class="ci-text">
+              <div class="ci-label">فون</div>
+              <div class="ci-val">+92 51 1234567</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">🕐</div>
+            <div class="ci-text">
+              <div class="ci-label">اوقات کار</div>
+              <div class="ci-val">پیر تا ہفتہ — صبح ۸ سے رات ۱۰ بجے تک</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">📍</div>
+            <div class="ci-text">
+              <div class="ci-label">دفتر</div>
+              <div class="ci-val">اسلام آباد، پاکستان (آنلائن ادارہ)</div>
+            </div>
+          </div>
+
+          <div style="margin-top:1.5rem;">
+            <div style="font-size:.85rem;color:var(--muted);margin-bottom:.75rem;font-weight:600;">سوشل میڈیا</div>
+            <div class="social-row">
+              <a class="social-btn" title="واٹس ایپ">📲</a>
+              <a class="social-btn" title="فیس بک">📘</a>
+              <a class="social-btn" title="یوٹیوب">📺</a>
+              <a class="social-btn" title="انسٹاگرام">📸</a>
+              <a class="social-btn" title="ٹوئٹر">🐦</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h3 style="font-family:'Scheherazade New';font-size:1.6rem;color:var(--emerald);margin-bottom:1.5rem;">پیغام بھیجیں</h3>
+          <div class="form-group">
+            <label>آپ کا نام *</label>
+            <input type="text" placeholder="آپ کا پورا نام"/>
+          </div>
+          <div class="form-group">
+            <label>ای میل یا فون *</label>
+            <input type="text" placeholder="email یا +92..." dir="ltr"/>
+          </div>
+          <div class="form-group">
+            <label>موضوع *</label>
+            <select>
+              <option>داخلے کی معلومات</option>
+              <option>فیس کے بارے میں</option>
+              <option>استاد بننا چاہتے ہیں</option>
+              <option>تکنیکی مسئلہ</option>
+              <option>دیگر</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>آپ کا پیغام *</label>
+            <textarea rows="5" placeholder="اپنا سوال یا پیغام لکھیں..."></textarea>
+          </div>
+          <button class="submit-btn" onclick="showToast('آپ کا پیغام موصول ہو گیا! جلد رابطہ کریں گے۔ 🌙')">پیغام بھیجیں ←</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="fb-ar">النور قرآن اکیڈمی</div>
+      <p>دنیا بھر کے مسلمانوں کو قرآن مجید کی تعلیم فراہم کرنا ہمارا مقصد اور مشن ہے۔ ۲۰۱۴ سے خدمت میں۔</p>
+      <div style="margin-top:1.5rem;font-family:'Scheherazade New';font-size:1.1rem;color:var(--gold-pale);line-height:1.6;">
+        خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ
+        <div style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:.25rem;">— صحیح بخاری</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>اہم لنکس</h4>
+      <ul>
+        <li onclick="goPage('home')">ہوم</li>
+        <li onclick="goPage('about')">ہمارے بارے میں</li>
+        <li onclick="goPage('courses')">کورسز</li>
+        <li onclick="goPage('teachers')">اساتذہ</li>
+        <li onclick="goPage('students')">طلباء پورٹل</li>
+        <li onclick="goPage('contact')">رابطہ</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>کورسز</h4>
+      <ul>
+        <li onclick="goPage('courses')">ناظرہ قرآن</li>
+        <li onclick="goPage('courses')">تجوید القرآن</li>
+        <li onclick="goPage('courses')">حفظ القرآن</li>
+        <li onclick="goPage('courses')">ترجمہ قرآن</li>
+        <li onclick="goPage('courses')">تفسیر قرآن</li>
+        <li onclick="goPage('courses')">بچوں کا قاعدہ</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>رابطہ</h4>
+      <ul>
+        <li>📧 info@alnoorquran.com</li>
+        <li>📱 +92 300 1234567</li>
+        <li>🕐 ۸AM – ۱۰PM</li>
+        <li style="margin-top:.5rem;">📘 فیس بک</li>
+        <li>📺 یوٹیوب</li>
+        <li>📲 واٹس ایپ گروپ</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© ۲۰۲۵ النور قرآن اکیڈمی — جملہ حقوق محفوظ</span>
+    <span class="ar-copy">بِسْمِ اللّٰہِ الرَّحْمٰنِ الرَّحِيمِ</span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── PAGE NAVIGATION ──
+  function goPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+
+    // nav active state
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + id);
+    if(navEl) navEl.classList.add('active');
+    document.querySelectorAll('.mobile-menu a').forEach(a => a.classList.remove('active'));
+    const mnavEl = document.getElementById('mnav-' + id);
+    if(mnavEl) mnavEl.classList.add('active');
+  }
+
+  // ── MOBILE MENU ──
+  function toggleMobile() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // ── FAQ ──
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  }
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4500);
+  }
+
+  // ── SMOOTH COUNTER ANIMATION ──
+  function animateCounters() {
+    document.querySelectorAll('.hero-stat .num').forEach(el => {
+      el.style.opacity = '0';
+      setTimeout(() => {
+        el.style.transition = 'opacity .6s';
+        el.style.opacity = '1';
+      }, 300);
+    });
+  }
+  animateCounters();
+</script>
+</body>
+</html>
